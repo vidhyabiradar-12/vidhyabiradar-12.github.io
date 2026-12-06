@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Vidhya Biradar, a B.Tech Computer Science and Engineering student.">
+  <title>Vidhya Biradar | CSE Portfolio</title>
+  <style>
+    :root {
+      --navy: #0b1024;
+      --navy-light: #111a36;
+      --purple: #8b5cf6;
+      --purple-light: #a78bfa;
+      --white: #f8fafc;
+      --muted: #aab4cc;
+      --line: rgba(255,255,255,.11);
+      --card: rgba(255,255,255,.055);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--white);
+      background: var(--navy);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .glow {
+      position: absolute; width: 420px; height: 420px; border-radius: 50%;
+      background: var(--purple); filter: blur(150px); opacity: .17; pointer-events: none;
+    }
+    header {
+      position: fixed; inset: 0 0 auto; z-index: 20;
+      background: rgba(11,16,36,.84); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-size: 1.22rem; font-weight: 800; letter-spacing: -.04em; }
+    .brand span { color: var(--purple-light); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .91rem; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-links .nav-github {
+      color: white; background: var(--purple); padding: 9px 16px; border-radius: 9px;
+      font-weight: 650;
+    }
+    .menu-btn { display: none; border: 1px solid var(--line); color: white; background: transparent; border-radius: 8px; padding: 8px 11px; font-size: 1.2rem; cursor: pointer; }
+    section { padding: 104px 0; position: relative; }
+    .hero { min-height: 720px; display: flex; align-items: center; padding-top: 130px; overflow: hidden; }
+    .hero .glow { top: 80px; right: -130px; }
+    .hero-content { max-width: 790px; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: var(--purple-light);
+      border: 1px solid rgba(167,139,250,.3); background: rgba(139,92,246,.09);
+      border-radius: 999px; padding: 7px 14px; font-size: .83rem; font-weight: 650; margin-bottom: 25px;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #a78bfa; }
+    h1 { font-size: clamp(3rem, 8vw, 5.7rem); line-height: 1.04; letter-spacing: -.065em; margin-bottom: 23px; }
+    .gradient-text { background: linear-gradient(100deg, #c4b5fd, #8b5cf6 55%, #e9d5ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: clamp(1.02rem, 2vw, 1.18rem); margin-bottom: 32px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .pill { border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; color: #d5dbea; font-size: .85rem; background: rgba(255,255,255,.035); }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; padding: 12px 19px; border-radius: 10px; font-weight: 700; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--purple); color: white; box-shadow: 0 10px 28px rgba(139,92,246,.22); }
+    .btn-primary:hover { background: #7c3aed; }
+    .btn-outline { border: 1px solid var(--line); color: var(--white); background: rgba(255,255,255,.035); }
+    .section-label { color: var(--purple-light); text-transform: uppercase; letter-spacing: .16em; font-size: .77rem; font-weight: 800; margin-bottom: 10px; }
+    h2 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.045em; line-height: 1.2; margin-bottom: 17px; }
+    .section-intro { color: var(--muted); max-width: 650px; margin-bottom: 42px; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: stretch; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 30px; }
+    .panel p { color: var(--muted); }
+    .profile-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .fact { padding: 17px; border-radius: 12px; background: rgba(139,92,246,.09); border: 1px solid rgba(167,139,250,.15); }
+    .fact small { display: block; color: var(--muted); font-size: .78rem; margin-bottom: 4px; }
+    .fact strong { font-size: .98rem; }
+    .projects { background: linear-gradient(180deg, transparent, rgba(17,26,54,.62), transparent); }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 17px;
+      padding: 25px; display: flex; flex-direction: column; min-height: 315px;
+      transition: transform .25s, border-color .25s, background .25s;
+    }
+    .project-card:hover { transform: translateY(-6px); border-color: rgba(167,139,250,.55); background: rgba(255,255,255,.075); }
+    .project-icon { width: 45px; height: 45px; display: grid; place-items: center; border-radius: 12px; background: rgba(139,92,246,.16); color: var(--purple-light); font-size: 1.25rem; margin-bottom: 21px; }
+    .project-card h3 { font-size: 1.15rem; margin-bottom: 11px; }
+    .project-card p { color: var(--muted); font-size: .92rem; margin-bottom: 23px; }
+    .project-link { margin-top: auto; color: var(--purple-light); font-weight: 700; font-size: .9rem; display: inline-flex; align-items: center; gap: 7px; }
+    .project-link:hover { color: white; }
+    .project-note { color: var(--muted); font-size: .82rem; margin-top: auto; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .skill { padding: 17px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: #e4e8f2; font-weight: 600; display: flex; align-items: center; gap: 11px; }
+    .skill::before { content: ""; width: 8px; height: 8px; border-radius: 3px; background: var(--purple-light); box-shadow: 0 0 12px rgba(167,139,250,.55); flex: 0 0 auto; }
+    .goal-box { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; background: linear-gradient(120deg, rgba(139,92,246,.18), rgba(255,255,255,.035)); border: 1px solid rgba(167,139,250,.25); border-radius: 20px; padding: 34px; }
+    .goal-mark { width: 62px; height: 62px; display: grid; place-items: center; border-radius: 17px; background: var(--purple); font-size: 1.6rem; }
+    .goal-box p { color: #c1c9dc; max-width: 780px; }
+    .contact-card { text-align: center; max-width: 760px; margin: 0 auto; padding: 45px 25px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+    .contact-card p { color: var(--muted); margin: 0 auto 25px; max-width: 550px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .88rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .footer-link { color: var(--purple-light); font-weight: 650; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 850px) {
+      .nav-links { gap: 17px; }
+      .project-grid { grid-template-columns: 1fr 1fr; }
+      .skills-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .nav { height: 68px; }
+      .menu-btn { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px;
+        background: #10172f; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 5px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 9px 4px; }
+      .nav-links .nav-github { text-align: center; margin-top: 7px; }
+      section { padding: 78px 0; }
+      .hero { min-height: 660px; padding-top: 115px; }
+      .about-grid, .project-grid { grid-template-columns: 1fr; }
+      .profile-facts { grid-template-columns: 1fr 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .goal-box { grid-template-columns: 1fr; padding: 25px; }
+      .panel { padding: 24px; }
+    }
+    @media (max-width: 390px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .profile-facts { grid-template-columns: 1fr; }
+      .actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home">VB<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-github" href="https://github.com/vidhyabiradar-12" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="glow"></div>
+      <div class="container">
+        <div class="hero-content reveal">
+          <div class="eyebrow">B.Tech · Computer Science &amp; Engineering</div>
+          <h1>Hi, I'm <span class="gradient-text">Vidhya Biradar.</span></h1>
+          <p class="hero-copy">A CSE student exploring programming, software development and modern technologies — one project and one new skill at a time.</p>
+          <div class="hero-meta">
+            <span class="pill">3rd Semester</span>
+            <span class="pill">B.Tech Student</span>
+            <span class="pill">Aspiring Software Developer</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">Explore My Projects <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="https://github.com/vidhyabiradar-12" target="_blank" rel="noopener noreferrer">Visit GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container reveal">
+        <div class="section-label">A little about me</div>
+        <h2>Learning today, building for tomorrow.</h2>
+        <p class="section-intro">I am a Computer Science and Engineering student interested in programming, software development and modern technologies.</p>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I enjoy learning new tools, improving my technical knowledge and developing practical projects. Through coursework and hands-on practice, I am building a foundation in programming, databases, version control and problem solving. My goal is to become a skilled software developer.</p>
+          </div>
+          <div class="profile-facts">
+            <div class="fact"><small>Name</small><strong>Vidhya Biradar</strong></div>
+            <div class="fact"><small>Course</small><strong>B.Tech</strong></div>
+            <div class="fact"><small>Branch</small><strong>Computer Science &amp; Engineering</strong></div>
+            <div class="fact"><small>Semester</small><strong>3rd Semester</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="container reveal">
+        <div class="section-label">Selected work</div>
+        <h2>Projects &amp; practice</h2>
+        <p class="section-intro">A few learning projects that reflect my progress with programming, collaboration and consistent coding practice.</p>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-icon" aria-hidden="true">&lt;/&gt;</div>
+            <h3>Hello World – GitHub Repository</h3>
+            <p>Created a Hello World repository and learned programming environment setup, writing C programs, compiling and executing programs, and uploading projects to GitHub.</p>
+            <a class="project-link" href="https://github.com/vidhyabiradar-12/Hello-World" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card">
+            <div class="project-icon" aria-hidden="true">⌘</div>
+            <h3>Pair Programming Collaboration</h3>
+            <p>Participated in a collaborative programming activity using GitHub and Live Share. Worked with another student, added a greeting function and maintained a collaboration log.</p>
+            <span class="project-note">Collaboration activity</span>
+          </article>
+          <article class="project-card">
+            <div class="project-icon" aria-hidden="true">⌁</div>
+            <h3>LeetCode Solutions</h3>
+            <p>Created a repository to organize coding practice in arrays, strings, basic algorithms, stacks and linked lists, with a progress tracker to document learning.</p>
+            <a class="project-link" href="https://github.com/vidhyabiradar-12/leetcode-solutions" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container reveal">
+        <div class="section-label">What I'm learning</div>
+        <h2>Technical skills</h2>
+        <p class="section-intro">Tools and technologies I have been learning and practising as part of my development journey.</p>
+        <div class="skills-grid">
+          <div class="skill">C Programming</div>
+          <div class="skill">Python</div>
+          <div class="skill">Java</div>
+          <div class="skill">HTML and CSS Basics</div>
+          <div class="skill">MySQL</div>
+          <div class="skill">Git and GitHub</div>
+          <div class="skill">Visual Studio Code</div>
+          <div class="skill">Problem Solving</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals">
+      <div class="container reveal">
+        <div class="section-label">Looking ahead</div>
+        <h2>Career goals</h2>
+        <div class="goal-box">
+          <div class="goal-mark" aria-hidden="true">✦</div>
+          <p>My goal is to become a skilled software developer by improving my programming knowledge, building practical projects and developing strong problem-solving skills. I aim to keep learning, explore modern technologies and turn what I learn into useful projects.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container reveal">
+        <div class="contact-card">
+          <div class="section-label">Connect</div>
+          <h2>Let's connect on GitHub.</h2>
+          <p>Explore my repositories and follow along as I continue learning and building projects.</p>
+          <a class="btn btn-primary" href="https://github.com/vidhyabiradar-12" target="_blank" rel="noopener noreferrer">github.com/vidhyabiradar-12 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Vidhya Biradar. Built with HTML, CSS &amp; JavaScript.</span>
+      <a class="footer-link" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      menuBtn.textContent = isOpen ? '✕' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Open navigation menu');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+  </script>
+</body>
+</html>
